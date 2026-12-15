@@ -1,0 +1,148 @@
+{
+  "model_name": "naive_lightgbm_propensity",
+  "train_source": "data\\processed\\splits\\train_3m.parquet",
+  "train_rows": 3000000,
+  "val_rows": 2795919,
+  "test_rows": 2795916,
+  "seed": 42,
+  "best_iteration": 96,
+  "feature_columns": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11"
+  ],
+  "roc_auc": 0.9590560734988465,
+  "pr_auc": 0.19265405913279857,
+  "brier_score": 0.002610763150321435,
+  "qini_coef": 0.193967375961422,
+  "auuc": 0.031047125896430064,
+  "uplift_at_10": 0.008672448168379348,
+  "uplift_at_20": 0.005081782072375061,
+  "uplift_at_30": 0.003563949581421458,
+  "roi_at_30": {
+    "budget_fraction": 0.3,
+    "n_total": 2795916,
+    "n_targeted": 838775,
+    "uplift": 0.003563949581421458,
+    "incremental_conversions": 2989.3518101567834,
+    "conversion_value": 25.0,
+    "offer_cost": 0.02,
+    "total_cost": 16775.5,
+    "gross_incremental_value": 74733.79525391958,
+    "net_profit": 57958.29525391958,
+    "roi_pct": 345.49369767768223
+  },
+  "random_net_profit_at_30": 7406.685012873684,
+  "elapsed_seconds": 41.874,
+  "deciles": [
+    {
+      "decile": 1,
+      "n_rows": 279592,
+      "n_treated": 241333,
+      "n_control": 38259,
+      "conv_rate_treated": 0.027099484944039978,
+      "conv_rate_control": 0.01842703677566063,
+      "uplift": 0.008672448168379348,
+      "mean_score": 0.025927587327944097
+    },
+    {
+      "decile": 2,
+      "n_rows": 279592,
+      "n_treated": 237734,
+      "n_control": 41858,
+      "conv_rate_treated": 0.0019223165386524435,
+      "conv_rate_control": 0.001385637154187969,
+      "uplift": 0.0005366793844644746,
+      "mean_score": 0.0018238770526771805
+    },
+    {
+      "decile": 3,
+      "n_rows": 279592,
+      "n_treated": 237238,
+      "n_control": 42354,
+      "conv_rate_treated": 0.0006449219770863015,
+      "conv_rate_control": 0.0005430419795060679,
+      "uplift": 0.00010187999758023362,
+      "mean_score": 0.0006733726643306999
+    },
+    {
+      "decile": 4,
+      "n_rows": 279592,
+      "n_treated": 236510,
+      "n_control": 43082,
+      "conv_rate_treated": 0.0003086550251574986,
+      "conv_rate_control": 0.00023211550067313495,
+      "uplift": 0.00007653952448436366,
+      "mean_score": 0.0002999594303439061
+    },
+    {
+      "decile": 5,
+      "n_rows": 279592,
+      "n_treated": 234975,
+      "n_control": 44617,
+      "conv_rate_treated": 0.00016597510373443983,
+      "conv_rate_control": 0.00013447788959365266,
+      "uplift": 0.000031497214140787175,
+      "mean_score": 0.00017385469690670593
+    },
+    {
+      "decile": 6,
+      "n_rows": 279592,
+      "n_treated": 238729,
+      "n_control": 40863,
+      "conv_rate_treated": 0.00012566550356261702,
+      "conv_rate_control": 0.000048944032498837576,
+      "uplift": 0.00007672147106377944,
+      "mean_score": 0.00010976205681122585
+    },
+    {
+      "decile": 7,
+      "n_rows": 279591,
+      "n_treated": 178823,
+      "n_control": 100768,
+      "conv_rate_treated": 0.0002292769945700497,
+      "conv_rate_control": 0.0000694664973007304,
+      "uplift": 0.0001598104972693193,
+      "mean_score": 0.00009153843160718476
+    },
+    {
+      "decile": 8,
+      "n_rows": 279591,
+      "n_treated": 246142,
+      "n_control": 33449,
+      "conv_rate_treated": 0.0,
+      "conv_rate_control": 0.0,
+      "uplift": 0.0,
+      "mean_score": 0.00008806924601933106
+    },
+    {
+      "decile": 9,
+      "n_rows": 279591,
+      "n_treated": 279591,
+      "n_control": 0,
+      "conv_rate_treated": 0.0,
+      "conv_rate_control": 0.0,
+      "uplift": 0.0,
+      "mean_score": 0.00008806924601933106
+    },
+    {
+      "decile": 10,
+      "n_rows": 279591,
+      "n_treated": 245455,
+      "n_control": 34136,
+      "conv_rate_treated": 0.000036666598765557844,
+      "conv_rate_control": 0.00002929458636044059,
+      "uplift": 7.372012405117254e-6,
+      "mean_score": 0.00008728062300550647
+    }
+  ]
+}

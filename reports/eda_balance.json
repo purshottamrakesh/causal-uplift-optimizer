@@ -1,0 +1,29 @@
+{
+  "source_path": "data\\processed\\splits\\train.parquet",
+  "n_total": 8387757,
+  "n_treatment": 7129594,
+  "n_control": 1258163,
+  "treatment_ratio": 0.8500000655717613,
+  "conversion_rate_treatment": 0.003089516738260271,
+  "conversion_rate_control": 0.0019377457451856398,
+  "conversion_ate": 0.0011517709930746313,
+  "visit_rate_treatment": 0.04857752068350596,
+  "visit_rate_control": 0.038284387634988475,
+  "visit_ate": 0.010293133048517485,
+  "exposure_rate_treatment": 0.03602168650837621,
+  "feature_smd": {
+    "f0": -0.006887,
+    "f1": 0.02408,
+    "f2": -0.00631,
+    "f3": -0.049286,
+    "f4": 0.008314,
+    "f5": -0.030567,
+    "f6": -0.040885,
+    "f7": 0.021791,
+    "f8": -0.021997,
+    "f9": 0.023877,
+    "f10": 0.011439,
+    "f11": -0.005835
+  },
+  "max_abs_smd": 0.049286
+}
