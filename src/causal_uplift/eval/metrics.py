@@ -188,6 +188,14 @@ def auuc_score(y_true: ArrayLike, uplift_score: ArrayLike, treatment: ArrayLike)
     return area_model / area_perf
 
 
+def _descending_order_with_tie_shuffle(
+    score: NDArray[np.float64], *, seed: int = 42
+) -> NDArray[np.intp]:
+    """Sort scores descending while breaking exact ties deterministically without row-order bias."""
+    tie_noise = np.random.default_rng(seed).random(len(score))
+    return np.lexsort((tie_noise, -score))
+
+
 def uplift_at_k(
     y_true: ArrayLike, uplift_score: ArrayLike, treatment: ArrayLike, k: float = 0.3
 ) -> float:
@@ -196,7 +204,7 @@ def uplift_at_k(
         raise ValueError(f"k must be in (0, 1], got {k}")
     y, s, t = _validate_inputs(y_true, uplift_score, treatment)
     n_top = max(1, int(round(len(y) * k)))
-    top_idx = np.argsort(-s, kind="mergesort")[:n_top]
+    top_idx = _descending_order_with_tie_shuffle(s)[:n_top]
     y_top = y[top_idx]
     t_top = t[top_idx]
 
@@ -251,7 +259,7 @@ def compute_uplift_deciles(
     if n_bins < 2:
         raise ValueError(f"n_bins must be >= 2, got {n_bins}")
     y, s, t = _validate_inputs(y_true, uplift_score, treatment)
-    order = np.argsort(-s, kind="mergesort")
+    order = _descending_order_with_tie_shuffle(s)
     chunks = np.array_split(order, n_bins)
 
     deciles: list[UpliftDecile] = []

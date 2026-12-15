@@ -92,6 +92,23 @@ def test_simulate_net_roi_and_deciles() -> None:
     assert deciles[0].uplift == pytest.approx(1.0)
 
 
+def test_uplift_at_k_and_deciles_break_ties_without_row_order_bias() -> None:
+    # Construct 10,000 rows sorted with ALL treatment=0 first, ALL treatment=1 second,
+    # and constant tied score=0.0 across all rows (true uplift = 0.0 everywhere).
+    n = 10_000
+    t = np.array([0] * 1500 + [1] * 8500, dtype=np.int8)
+    rng = np.random.default_rng(11)
+    y = rng.binomial(1, 0.05, size=n).astype(np.int8)
+    tied_scores = np.zeros(n, dtype=np.float64)
+
+    deciles = compute_uplift_deciles(y, tied_scores, t, n_bins=10)
+    # Every decile must contain ~15% control (~150 rows), never 0 or 1000!
+    for d in deciles:
+        assert 100 <= d.n_control <= 200
+        assert abs(d.uplift) < 0.06
+    assert abs(uplift_at_k(y, tied_scores, t, k=0.30)) < 0.05
+
+
 def test_naive_propensity_baseline_trains_without_leakage_and_logs_report(tmp_path: Path) -> None:
     rng = np.random.default_rng(42)
     splits_dir = tmp_path / "splits"

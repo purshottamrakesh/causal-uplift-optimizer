@@ -1,0 +1,837 @@
+{
+  "train_source": "data\\processed\\splits\\train_3m.parquet",
+  "train_rows": 3000000,
+  "val_tune_rows": 1397959,
+  "val_cal_rows": 1397960,
+  "test_rows": 2795916,
+  "seed": 42,
+  "baseline_model_name": "naive_lightgbm_propensity",
+  "baseline_qini_coef": 0.193967375961422,
+  "baseline_auuc": 0.031047125896430064,
+  "baseline_uplift_at_30": 0.003563949581421458,
+  "baseline_net_profit_at_30": 57958.29525391958,
+  "models": [
+    {
+      "model_name": "s_learner",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0
+      },
+      "qini_coef": 0.19405982757032988,
+      "auuc": 0.031047804781242097,
+      "uplift_at_10": 0.00880957648294868,
+      "uplift_at_20": 0.005048612666653608,
+      "uplift_at_30": 0.003508073860245306,
+      "roi_at_30": {
+        "budget_fraction": 0.3,
+        "n_total": 2795916,
+        "n_targeted": 838775,
+        "uplift": 0.003508073860245306,
+        "incremental_conversions": 2942.4846521272566,
+        "conversion_value": 25.0,
+        "offer_cost": 0.02,
+        "total_cost": 16775.5,
+        "gross_incremental_value": 73562.11630318142,
+        "net_profit": 56786.61630318142,
+        "roi_pct": 338.50923253066327
+      },
+      "fit_seconds": 28.551,
+      "deciles": [
+        {
+          "decile": 1,
+          "n_rows": 279592,
+          "n_treated": 241476,
+          "n_control": 38116,
+          "conv_rate_treated": 0.02709586045818218,
+          "conv_rate_control": 0.0182862839752335,
+          "uplift": 0.00880957648294868,
+          "mean_score": 0.008083897738718005
+        },
+        {
+          "decile": 2,
+          "n_rows": 279592,
+          "n_treated": 237744,
+          "n_control": 41848,
+          "conv_rate_treated": 0.0018885860421293493,
+          "conv_rate_control": 0.0015771363028101702,
+          "uplift": 0.0003114497393191791,
+          "mean_score": 0.00033201689121608344
+        },
+        {
+          "decile": 3,
+          "n_rows": 279592,
+          "n_treated": 237182,
+          "n_control": 42410,
+          "conv_rate_treated": 0.0006155610459478375,
+          "conv_rate_control": 0.0006366423013440226,
+          "uplift": -0.000021081255396185154,
+          "mean_score": 0.00008415137272659396
+        },
+        {
+          "decile": 4,
+          "n_rows": 279592,
+          "n_treated": 236752,
+          "n_control": 42840,
+          "conv_rate_treated": 0.0003505778198283436,
+          "conv_rate_control": 0.0002100840336134454,
+          "uplift": 0.0001404937862148982,
+          "mean_score": 0.00002641282463939153
+        },
+        {
+          "decile": 5,
+          "n_rows": 279592,
+          "n_treated": 237035,
+          "n_control": 42557,
+          "conv_rate_treated": 0.00020250174024933026,
+          "conv_rate_control": 0.00009399158775289612,
+          "uplift": 0.00010851015249643414,
+          "mean_score": 6.518962241974919e-6
+        },
+        {
+          "decile": 6,
+          "n_rows": 279592,
+          "n_treated": 236968,
+          "n_control": 42624,
+          "conv_rate_treated": 0.00008439958137807637,
+          "conv_rate_control": 0.0,
+          "uplift": 0.00008439958137807637,
+          "mean_score": 3.7001229212917113e-6
+        },
+        {
+          "decile": 7,
+          "n_rows": 279591,
+          "n_treated": 237534,
+          "n_control": 42057,
+          "conv_rate_treated": 0.00007577862537573569,
+          "conv_rate_control": 0.000047554509356349713,
+          "uplift": 0.000028224116019385972,
+          "mean_score": 2.175602949840472e-6
+        },
+        {
+          "decile": 8,
+          "n_rows": 279591,
+          "n_treated": 237527,
+          "n_control": 42064,
+          "conv_rate_treated": 0.00006736076319744703,
+          "conv_rate_control": 0.0,
+          "uplift": 0.00006736076319744703,
+          "mean_score": 1.8702478466393526e-6
+        },
+        {
+          "decile": 9,
+          "n_rows": 279591,
+          "n_treated": 237106,
+          "n_control": 42485,
+          "conv_rate_treated": 0.000021087614822062707,
+          "conv_rate_control": 0.000023537719195010002,
+          "uplift": -2.450104372947295e-6,
+          "mean_score": 1.8473321388890443e-6
+        },
+        {
+          "decile": 10,
+          "n_rows": 279591,
+          "n_treated": 237206,
+          "n_control": 42385,
+          "conv_rate_treated": 0.00005902042950009696,
+          "conv_rate_control": 0.000141559513979002,
+          "uplift": -0.00008253908447890504,
+          "mean_score": 1.8395083378100934e-6
+        }
+      ]
+    },
+    {
+      "model_name": "ipw_s_learner",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0
+      },
+      "qini_coef": 0.19220507734960146,
+      "auuc": 0.030762519935377767,
+      "uplift_at_10": 0.008876759990986437,
+      "uplift_at_20": 0.005009902480867162,
+      "uplift_at_30": 0.003525460603322131,
+      "roi_at_30": {
+        "budget_fraction": 0.3,
+        "n_total": 2795916,
+        "n_targeted": 838775,
+        "uplift": 0.003525460603322131,
+        "incremental_conversions": 2957.068217551521,
+        "conversion_value": 25.0,
+        "offer_cost": 0.02,
+        "total_cost": 16775.5,
+        "gross_incremental_value": 73926.70543878802,
+        "net_profit": 57151.20543878802,
+        "roi_pct": 340.68257541526646
+      },
+      "fit_seconds": 24.822,
+      "deciles": [
+        {
+          "decile": 1,
+          "n_rows": 279592,
+          "n_treated": 241458,
+          "n_control": 38134,
+          "conv_rate_treated": 0.02686595598406348,
+          "conv_rate_control": 0.017989195993077044,
+          "uplift": 0.008876759990986437,
+          "mean_score": 0.008375690756725389
+        },
+        {
+          "decile": 2,
+          "n_rows": 279592,
+          "n_treated": 237545,
+          "n_control": 42047,
+          "conv_rate_treated": 0.0019070070933928309,
+          "conv_rate_control": 0.0017599353104858848,
+          "uplift": 0.000147071782906946,
+          "mean_score": 0.00044776123216356536
+        },
+        {
+          "decile": 3,
+          "n_rows": 279592,
+          "n_treated": 237314,
+          "n_control": 42278,
+          "conv_rate_treated": 0.0007711302325189411,
+          "conv_rate_control": 0.0006149770566251952,
+          "uplift": 0.000156153175893746,
+          "mean_score": 0.0001522702910626354
+        },
+        {
+          "decile": 4,
+          "n_rows": 279592,
+          "n_treated": 236491,
+          "n_control": 43101,
+          "conv_rate_treated": 0.00029176586001158607,
+          "conv_rate_control": 0.00013920790700911812,
+          "uplift": 0.00015255795300246795,
+          "mean_score": 0.00005970756343792741
+        },
+        {
+          "decile": 5,
+          "n_rows": 279592,
+          "n_treated": 236941,
+          "n_control": 42651,
+          "conv_rate_treated": 0.0002025820773947945,
+          "conv_rate_control": 0.00016412276382734285,
+          "uplift": 0.000038459313567451646,
+          "mean_score": 0.00003073401524400778
+        },
+        {
+          "decile": 6,
+          "n_rows": 279592,
+          "n_treated": 237571,
+          "n_control": 42021,
+          "conv_rate_treated": 0.00010102243118899192,
+          "conv_rate_control": 0.000047595249994050594,
+          "uplift": 0.00005342718119494133,
+          "mean_score": 0.000010227104389137063
+        },
+        {
+          "decile": 7,
+          "n_rows": 279591,
+          "n_treated": 236903,
+          "n_control": 42688,
+          "conv_rate_treated": 0.00006753819073629292,
+          "conv_rate_control": 0.00014055472263868065,
+          "uplift": -0.00007301653190238773,
+          "mean_score": 8.165867659254478e-6
+        },
+        {
+          "decile": 8,
+          "n_rows": 279591,
+          "n_treated": 237582,
+          "n_control": 42009,
+          "conv_rate_treated": 0.00003788165770134101,
+          "conv_rate_control": 0.000023804422861767718,
+          "uplift": 0.000014077234839573295,
+          "mean_score": 7.955181504654113e-6
+        },
+        {
+          "decile": 9,
+          "n_rows": 279591,
+          "n_treated": 237406,
+          "n_control": 42185,
+          "conv_rate_treated": 0.000046334128033832336,
+          "conv_rate_control": 0.000023705108450871162,
+          "uplift": 0.000022629019582961175,
+          "mean_score": 7.087954772476264e-6
+        },
+        {
+          "decile": 10,
+          "n_rows": 279591,
+          "n_treated": 237319,
+          "n_control": 42272,
+          "conv_rate_treated": 0.00017697698035134144,
+          "conv_rate_control": 0.00007096896290688872,
+          "uplift": 0.00010600801744445272,
+          "mean_score": 3.32990561662012e-6
+        }
+      ]
+    },
+    {
+      "model_name": "t_learner",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0
+      },
+      "qini_coef": 0.15942782213039525,
+      "auuc": 0.02548635467067014,
+      "uplift_at_10": 0.008163897009021787,
+      "uplift_at_20": 0.004612049852455389,
+      "uplift_at_30": 0.0032499614590568784,
+      "roi_at_30": {
+        "budget_fraction": 0.3,
+        "n_total": 2795916,
+        "n_targeted": 838775,
+        "uplift": 0.0032499614590568784,
+        "incremental_conversions": 2725.9864228204333,
+        "conversion_value": 25.0,
+        "offer_cost": 0.02,
+        "total_cost": 16775.5,
+        "gross_incremental_value": 68149.66057051084,
+        "net_profit": 51374.16057051084,
+        "roi_pct": 306.2451823821099
+      },
+      "fit_seconds": 25.761,
+      "deciles": [
+        {
+          "decile": 1,
+          "n_rows": 279592,
+          "n_treated": 241375,
+          "n_control": 38217,
+          "conv_rate_treated": 0.02402071465561885,
+          "conv_rate_control": 0.015856817646597063,
+          "uplift": 0.008163897009021787,
+          "mean_score": 0.009901074137814391
+        },
+        {
+          "decile": 2,
+          "n_rows": 279592,
+          "n_treated": 237727,
+          "n_control": 41865,
+          "conv_rate_treated": 0.0017667324283737228,
+          "conv_rate_control": 0.0015287232772005254,
+          "uplift": 0.0002380091511731974,
+          "mean_score": 0.0005964824666505168
+        },
+        {
+          "decile": 3,
+          "n_rows": 279592,
+          "n_treated": 236941,
+          "n_control": 42651,
+          "conv_rate_treated": 0.0005191165733241608,
+          "conv_rate_control": 0.00042202996412745304,
+          "uplift": 0.00009708660919670781,
+          "mean_score": 0.00020022397999305792
+        },
+        {
+          "decile": 4,
+          "n_rows": 279592,
+          "n_treated": 236707,
+          "n_control": 42885,
+          "conv_rate_treated": 0.0003083981462314169,
+          "conv_rate_control": 0.00013990905911157747,
+          "uplift": 0.0001684890871198394,
+          "mean_score": 0.00008102668853746976
+        },
+        {
+          "decile": 5,
+          "n_rows": 279592,
+          "n_treated": 237426,
+          "n_control": 42166,
+          "conv_rate_treated": 0.00017268538407756522,
+          "conv_rate_control": 0.000047431579945928,
+          "uplift": 0.00012525380413163723,
+          "mean_score": 0.00003089940413209062
+        },
+        {
+          "decile": 6,
+          "n_rows": 279592,
+          "n_treated": 237390,
+          "n_control": 42202,
+          "conv_rate_treated": 0.00006318716036901302,
+          "conv_rate_control": 0.000023695559452158664,
+          "uplift": 0.000039491600916854354,
+          "mean_score": 0.000018647661895419915
+        },
+        {
+          "decile": 7,
+          "n_rows": 279591,
+          "n_treated": 237312,
+          "n_control": 42279,
+          "conv_rate_treated": 0.000033710895361380795,
+          "conv_rate_control": 0.00004730480853378746,
+          "uplift": -0.000013593913172406666,
+          "mean_score": 0.00001689022919738279
+        },
+        {
+          "decile": 8,
+          "n_rows": 279591,
+          "n_treated": 237119,
+          "n_control": 42472,
+          "conv_rate_treated": 0.00007169395957304138,
+          "conv_rate_control": 0.00009417969485778867,
+          "uplift": -0.000022485735284747286,
+          "mean_score": 0.000015119433290576189
+        },
+        {
+          "decile": 9,
+          "n_rows": 279591,
+          "n_treated": 237413,
+          "n_control": 42178,
+          "conv_rate_treated": 0.0000842413852653393,
+          "conv_rate_control": 0.0,
+          "uplift": 0.0000842413852653393,
+          "mean_score": 0.000012695944964892552
+        },
+        {
+          "decile": 10,
+          "n_rows": 279591,
+          "n_treated": 237120,
+          "n_control": 42471,
+          "conv_rate_treated": 0.003487685560053981,
+          "conv_rate_control": 0.0025664571119116573,
+          "uplift": 0.0009212284481423237,
+          "mean_score": -0.0006935853135345238
+        }
+      ]
+    },
+    {
+      "model_name": "x_learner",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0
+      },
+      "qini_coef": 0.16926573788937382,
+      "auuc": 0.027074903996020475,
+      "uplift_at_10": 0.008300666540131108,
+      "uplift_at_20": 0.0046593163545175405,
+      "uplift_at_30": 0.0033060489022850893,
+      "roi_at_30": {
+        "budget_fraction": 0.3,
+        "n_total": 2795916,
+        "n_targeted": 838775,
+        "uplift": 0.0033060489022850893,
+        "incremental_conversions": 2773.031168014176,
+        "conversion_value": 25.0,
+        "offer_cost": 0.02,
+        "total_cost": 16775.5,
+        "gross_incremental_value": 69325.7792003544,
+        "net_profit": 52550.2792003544,
+        "roi_pct": 313.25611278563616
+      },
+      "fit_seconds": 25.08,
+      "deciles": [
+        {
+          "decile": 1,
+          "n_rows": 279592,
+          "n_treated": 241166,
+          "n_control": 38426,
+          "conv_rate_treated": 0.02490400802766559,
+          "conv_rate_control": 0.016603341487534482,
+          "uplift": 0.008300666540131108,
+          "mean_score": 0.009131309742127723
+        },
+        {
+          "decile": 2,
+          "n_rows": 279592,
+          "n_treated": 238086,
+          "n_control": 41506,
+          "conv_rate_treated": 0.001755668119923053,
+          "conv_rate_control": 0.0014696670360911676,
+          "uplift": 0.00028600108383188536,
+          "mean_score": 0.0003850465712011461
+        },
+        {
+          "decile": 3,
+          "n_rows": 279592,
+          "n_treated": 237260,
+          "n_control": 42332,
+          "conv_rate_treated": 0.0007418022422658687,
+          "conv_rate_control": 0.000543324199187376,
+          "uplift": 0.00019847804307849268,
+          "mean_score": 0.00015160304024731903
+        },
+        {
+          "decile": 4,
+          "n_rows": 279592,
+          "n_treated": 236641,
+          "n_control": 42951,
+          "conv_rate_treated": 0.0004775165757413128,
+          "conv_rate_control": 0.0003259528299690345,
+          "uplift": 0.0001515637457722783,
+          "mean_score": 0.00011881223022008121
+        },
+        {
+          "decile": 5,
+          "n_rows": 279592,
+          "n_treated": 236514,
+          "n_control": 43078,
+          "conv_rate_treated": 0.000190263578477384,
+          "conv_rate_control": 0.00013928223222990855,
+          "uplift": 0.00005098134624747545,
+          "mean_score": 0.00011381885745424762
+        },
+        {
+          "decile": 6,
+          "n_rows": 279592,
+          "n_treated": 237094,
+          "n_control": 42498,
+          "conv_rate_treated": 0.0002193222941111964,
+          "conv_rate_control": 0.00016471363358275682,
+          "uplift": 0.00005460866052843958,
+          "mean_score": 0.00010882729276461898
+        },
+        {
+          "decile": 7,
+          "n_rows": 279591,
+          "n_treated": 237393,
+          "n_control": 42198,
+          "conv_rate_treated": 0.000058973937731946604,
+          "conv_rate_control": 0.000023697805583202996,
+          "uplift": 0.00003527613214874361,
+          "mean_score": 0.0000994997196103259
+        },
+        {
+          "decile": 8,
+          "n_rows": 279591,
+          "n_treated": 237374,
+          "n_control": 42217,
+          "conv_rate_treated": 0.000025276567779116498,
+          "conv_rate_control": 0.0,
+          "uplift": 0.000025276567779116498,
+          "mean_score": 0.00009949680741926347
+        },
+        {
+          "decile": 9,
+          "n_rows": 279591,
+          "n_treated": 237507,
+          "n_control": 42084,
+          "conv_rate_treated": 0.000033683217757792405,
+          "conv_rate_control": 0.00007128599942971201,
+          "uplift": -0.000037602781671919605,
+          "mean_score": 0.00009949443992290898
+        },
+        {
+          "decile": 10,
+          "n_rows": 279591,
+          "n_treated": 237495,
+          "n_control": 42096,
+          "conv_rate_treated": 0.0021221499399987367,
+          "conv_rate_control": 0.0014015583428354237,
+          "uplift": 0.000720591597163313,
+          "mean_score": -0.00031638702428164853
+        }
+      ]
+    },
+    {
+      "model_name": "dr_learner",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "min_child_samples": 500,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0
+      },
+      "qini_coef": 0.1629541163405201,
+      "auuc": 0.025931189787923938,
+      "uplift_at_10": 0.008737458232233854,
+      "uplift_at_20": 0.004756268252327042,
+      "uplift_at_30": 0.0033573305775579715,
+      "roi_at_30": {
+        "budget_fraction": 0.3,
+        "n_total": 2795916,
+        "n_targeted": 838775,
+        "uplift": 0.0033573305775579715,
+        "incremental_conversions": 2816.0449551911875,
+        "conversion_value": 25.0,
+        "offer_cost": 0.02,
+        "total_cost": 16775.5,
+        "gross_incremental_value": 70401.12387977968,
+        "net_profit": 53625.62387977968,
+        "roi_pct": 319.6663221947464
+      },
+      "fit_seconds": 43.158,
+      "deciles": [
+        {
+          "decile": 1,
+          "n_rows": 279592,
+          "n_treated": 240732,
+          "n_control": 38860,
+          "conv_rate_treated": 0.024666434042836017,
+          "conv_rate_control": 0.015928975810602163,
+          "uplift": 0.008737458232233854,
+          "mean_score": 0.00886079203118742
+        },
+        {
+          "decile": 2,
+          "n_rows": 279592,
+          "n_treated": 239075,
+          "n_control": 40517,
+          "conv_rate_treated": 0.0016480184042664437,
+          "conv_rate_control": 0.0012587309030777205,
+          "uplift": 0.0003892875011887232,
+          "mean_score": 0.00039802206382002337
+        },
+        {
+          "decile": 3,
+          "n_rows": 279592,
+          "n_treated": 237047,
+          "n_control": 42545,
+          "conv_rate_treated": 0.0004809172864453041,
+          "conv_rate_control": 0.0003995769185568222,
+          "uplift": 0.00008134036788848189,
+          "mean_score": 0.00015348234079008396
+        },
+        {
+          "decile": 4,
+          "n_rows": 279592,
+          "n_treated": 236909,
+          "n_control": 42683,
+          "conv_rate_treated": 0.00028280901105487763,
+          "conv_rate_control": 0.00011714265632687487,
+          "uplift": 0.00016566635472800275,
+          "mean_score": 0.00015049398393787722
+        },
+        {
+          "decile": 5,
+          "n_rows": 279592,
+          "n_treated": 237235,
+          "n_control": 42357,
+          "conv_rate_treated": 0.0002655594663519295,
+          "conv_rate_control": 0.00025969733456099347,
+          "uplift": 5.862131790936053e-6,
+          "mean_score": 0.00015049398393787722
+        },
+        {
+          "decile": 6,
+          "n_rows": 279592,
+          "n_treated": 237072,
+          "n_control": 42520,
+          "conv_rate_treated": 0.00022777890261186474,
+          "conv_rate_control": 0.00025870178739416746,
+          "uplift": -0.00003092288478230272,
+          "mean_score": 0.00015049398393787722
+        },
+        {
+          "decile": 7,
+          "n_rows": 279591,
+          "n_treated": 237036,
+          "n_control": 42555,
+          "conv_rate_treated": 0.000270001181255168,
+          "conv_rate_control": 0.00021149101163200565,
+          "uplift": 0.000058510169623162366,
+          "mean_score": 0.00015049398393787722
+        },
+        {
+          "decile": 8,
+          "n_rows": 279591,
+          "n_treated": 236889,
+          "n_control": 42702,
+          "conv_rate_treated": 0.0003208253654665265,
+          "conv_rate_control": 0.00025759917568263783,
+          "uplift": 0.00006322618978388869,
+          "mean_score": 0.00015049398393787722
+        },
+        {
+          "decile": 9,
+          "n_rows": 279591,
+          "n_treated": 237202,
+          "n_control": 42389,
+          "conv_rate_treated": 0.0002571647793863458,
+          "conv_rate_control": 0.0002595012857109156,
+          "uplift": -2.3365063245697542e-6,
+          "mean_score": 0.00015049398393787722
+        },
+        {
+          "decile": 10,
+          "n_rows": 279591,
+          "n_treated": 237333,
+          "n_control": 42258,
+          "conv_rate_treated": 0.002153092911647348,
+          "conv_rate_control": 0.0015854986038146624,
+          "uplift": 0.0005675943078326856,
+          "mean_score": -0.00013053680265921795
+        }
+      ]
+    }
+  ],
+  "best_model_name": "ipw_s_learner",
+  "tuned_best_model": {
+    "model_name": "tuned_ipw_s_learner",
+    "params": {
+      "n_estimators": 225,
+      "learning_rate": 0.05583585672671547,
+      "num_leaves": 12,
+      "min_child_samples": 1126,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8165865559879191,
+      "reg_lambda": 1.199272452295516
+    },
+    "qini_coef": 0.19147715403900925,
+    "auuc": 0.0306449022204586,
+    "uplift_at_10": 0.008849604536056526,
+    "uplift_at_20": 0.004988626537674358,
+    "uplift_at_30": 0.0035264732718266233,
+    "roi_at_30": {
+      "budget_fraction": 0.3,
+      "n_total": 2795916,
+      "n_targeted": 838775,
+      "uplift": 0.0035264732718266233,
+      "incremental_conversions": 2957.917618576376,
+      "conversion_value": 25.0,
+      "offer_cost": 0.02,
+      "total_cost": 16775.5,
+      "gross_incremental_value": 73947.9404644094,
+      "net_profit": 57172.4404644094,
+      "roi_pct": 340.80915897832796
+    },
+    "fit_seconds": 8.969,
+    "deciles": [
+      {
+        "decile": 1,
+        "n_rows": 279592,
+        "n_treated": 241369,
+        "n_control": 38223,
+        "conv_rate_treated": 0.026718426972809267,
+        "conv_rate_control": 0.01786882243675274,
+        "uplift": 0.008849604536056526,
+        "mean_score": 0.008882076257861844
+      },
+      {
+        "decile": 2,
+        "n_rows": 279592,
+        "n_treated": 237846,
+        "n_control": 41746,
+        "conv_rate_treated": 0.0018078925018709586,
+        "conv_rate_control": 0.0015809897954295023,
+        "uplift": 0.0002269027064414563,
+        "mean_score": 0.00044900066992650665
+      },
+      {
+        "decile": 3,
+        "n_rows": 279592,
+        "n_treated": 237289,
+        "n_control": 42303,
+        "conv_rate_treated": 0.0006489976357943267,
+        "conv_rate_control": 0.00047277970829492,
+        "uplift": 0.0001762179274994067,
+        "mean_score": 0.00016320720001715517
+      },
+      {
+        "decile": 4,
+        "n_rows": 279592,
+        "n_treated": 236548,
+        "n_control": 43044,
+        "conv_rate_treated": 0.00023251094915196916,
+        "conv_rate_control": 0.00016262429142273023,
+        "uplift": 0.00006988665772923893,
+        "mean_score": 0.00007201387776408595
+      },
+      {
+        "decile": 5,
+        "n_rows": 279592,
+        "n_treated": 236784,
+        "n_control": 42808,
+        "conv_rate_treated": 0.00015203729981755524,
+        "conv_rate_control": 0.00009344047841524949,
+        "uplift": 0.00005859682140230576,
+        "mean_score": 0.00003613336146321729
+      },
+      {
+        "decile": 6,
+        "n_rows": 279592,
+        "n_treated": 237367,
+        "n_control": 42225,
+        "conv_rate_treated": 0.00007161905403868271,
+        "conv_rate_control": 0.000047365304914150384,
+        "uplift": 0.00002425374912453233,
+        "mean_score": 0.000022735666544469164
+      },
+      {
+        "decile": 7,
+        "n_rows": 279591,
+        "n_treated": 237118,
+        "n_control": 42473,
+        "conv_rate_treated": 0.00004217309525215294,
+        "conv_rate_control": 0.00007063310809219975,
+        "uplift": -0.000028460012840046817,
+        "mean_score": 0.000021591642823633076
+      },
+      {
+        "decile": 8,
+        "n_rows": 279591,
+        "n_treated": 237223,
+        "n_control": 42368,
+        "conv_rate_treated": 0.00005480075709353646,
+        "conv_rate_control": 0.00002360271903323263,
+        "uplift": 0.00003119803806030383,
+        "mean_score": 0.000020627614692162657
+      },
+      {
+        "decile": 9,
+        "n_rows": 279591,
+        "n_treated": 237565,
+        "n_control": 42026,
+        "conv_rate_treated": 0.00007576873697724834,
+        "conv_rate_control": 0.00002379479369913863,
+        "uplift": 0.00005197394327810971,
+        "mean_score": 0.00001879906047744274
+      },
+      {
+        "decile": 10,
+        "n_rows": 279591,
+        "n_treated": 237421,
+        "n_control": 42170,
+        "conv_rate_treated": 0.0006739083737327364,
+        "conv_rate_control": 0.0005928385107896609,
+        "uplift": 0.00008106986294307541,
+        "mean_score": -0.00006927165573479817
+      }
+    ]
+  },
+  "qini_gain_over_baseline": -0.002490221922412744,
+  "net_profit_gain_over_baseline": -785.8547895101801,
+  "bundle_size_mb": 0.6725,
+  "conformal_90": {
+    "alpha": 0.1,
+    "target_coverage": 0.9,
+    "empirical_coverage": 0.8999712437712721,
+    "quantile_multiplier": 0.03502858731742536,
+    "mean_width": 0.0046409873300361885,
+    "median_width": 0.0020031324079795862,
+    "positive_lower_bound_fraction": 0.014590924763118778,
+    "n_eval": 2795916
+  },
+  "conformal_95": {
+    "alpha": 0.05,
+    "target_coverage": 0.95,
+    "empirical_coverage": 0.9500660964063298,
+    "quantile_multiplier": 0.06621378352348663,
+    "mean_width": 0.008772758307994679,
+    "median_width": 0.003786478010914819,
+    "positive_lower_bound_fraction": 0.005371763672442234,
+    "n_eval": 2795916
+  }
+}
