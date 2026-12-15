@@ -1,0 +1,40 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Raw & Processed Datasets (Reproducible via CLI / Kaggle)
+data/raw/
+data/processed/
+*.csv
+*.csv.gz
+*.zip
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Trained Artifacts & Reports Cache (Checkpointed Separately)
+models/*.pkl
+models/*.joblib
+models/*.lgb
+models/*.onnx
+checkpoints/
+logs/
+*.log
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
