@@ -1,0 +1,51 @@
+{
+  "reference": "https://linear.app",
+  "theme": "dark-architectural",
+  "colors": {
+    "bg_canvas": "#08090A",
+    "bg_surface": "#0D0E10",
+    "bg_surface_elevated": "#141619",
+    "border_hairline": "rgba(255, 255, 255, 0.10)",
+    "border_strong": "rgba(255, 255, 255, 0.18)",
+    "text_primary": "#F7F8F8",
+    "text_secondary": "#8A8F98",
+    "accent_indigo": "#5E6AD2",
+    "accent_indigo_soft": "rgba(94, 106, 210, 0.18)",
+    "accent_indigo_text": "#9EA8FF",
+    "accent_lime": "#E4F222",
+    "accent_teal": "#26B5CE",
+    "accent_coral_alert": "#F25F5C",
+    "cta_primary_bg": "#FFFFFF",
+    "cta_primary_text": "#08090A",
+    "cta_secondary_bg": "rgba(255, 255, 255, 0.06)"
+  },
+  "typography": {
+    "font_sans": "'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    "font_mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "hero_size_px": 44,
+    "section_h2_px": 28,
+    "card_title_px": 15,
+    "body_px": 14,
+    "kpi_value_px": 28,
+    "label_px": 12
+  },
+  "radii": {
+    "card_px": 12,
+    "app_frame_px": 20,
+    "badge_px": 6,
+    "button_px": 9999
+  },
+  "spacing": {
+    "max_container_px": 1320,
+    "grid_gap_px": 16,
+    "card_padding_px": 20
+  },
+  "plotly": {
+    "paper_bgcolor": "#0D0E10",
+    "plot_bgcolor": "#0D0E10",
+    "gridcolor": "rgba(255, 255, 255, 0.07)",
+    "zerolinecolor": "rgba(255, 255, 255, 0.14)",
+    "font_color": "#F7F8F8",
+    "muted_font_color": "#8A8F98"
+  }
+}
