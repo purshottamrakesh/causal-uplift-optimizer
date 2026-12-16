@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: causal-uplift-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: PYTHONPATH=src uvicorn causal_uplift.api.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CAUSAL_UPLIFT_MODELS_DIR
+        value: models
+      - key: CAUSAL_UPLIFT_REPORTS_DIR
+        value: reports

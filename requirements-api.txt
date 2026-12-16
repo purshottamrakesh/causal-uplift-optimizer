@@ -1,0 +1,9 @@
+# Lean runtime dependencies for Render Free (512 MB RAM cap)
+# Excludes offline training/explainability/drift-generation deps (optuna, econml, shap, evidently, polars, duckdb)
+fastapi>=0.115.0
+uvicorn>=0.32.0
+joblib>=1.4.0
+lightgbm>=4.5.0
+numpy>=2.0.0,<3.0.0
+pydantic>=2.9.0
+scikit-learn>=1.5.0

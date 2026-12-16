@@ -31,6 +31,7 @@ reports/*.html
 # Trained Artifacts & Reports Cache (Checkpointed Separately)
 models/*.pkl
 models/*.joblib
+!models/best_uplift_bundle.joblib
 models/*.lgb
 models/*.onnx
 checkpoints/
