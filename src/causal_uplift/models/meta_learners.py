@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import gc
+import sys
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -591,11 +592,23 @@ def train_benchmark_suite(
     return report
 
 
+def load_uplift_bundle(bundle_path: Path) -> dict[str, Any]:
+    """Load serialized uplift bundle while tolerating `__main__`-pickled custom classes."""
+    main_mod = sys.modules.get("__main__")
+    if main_mod is not None:
+        if not hasattr(main_mod, "IPWSLearner"):
+            setattr(main_mod, "IPWSLearner", IPWSLearner)
+        if not hasattr(main_mod, "BinaryProbaLGBM"):
+            setattr(main_mod, "BinaryProbaLGBM", BinaryProbaLGBM)
+    bundle: dict[str, Any] = joblib.load(bundle_path)
+    return bundle
+
+
 def load_and_predict_with_intervals(
     models_dir: Path, x: NDArray[np.float32]
 ) -> UpliftIntervalPrediction:
     """Load saved uplift bundle and conformal calibrator to score CATE + 90%/95% intervals."""
-    bundle = joblib.load(models_dir / "best_uplift_bundle.joblib")
+    bundle = load_uplift_bundle(models_dir / "best_uplift_bundle.joblib")
     calibrator = SplitConformalCATE.model_validate_json(
         (models_dir / "conformal_calibrator.json").read_text(encoding="utf-8")
     )

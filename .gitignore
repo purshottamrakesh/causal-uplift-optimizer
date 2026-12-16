@@ -23,6 +23,8 @@ data/processed/
 *.csv.gz
 *.zip
 *.parquet
+!reports/*.parquet
+reports/*.html
 *.duckdb
 *.duckdb.wal
 

@@ -1,0 +1,126 @@
+{
+  "test_rows": 2795916,
+  "best_model_name": "tuned_ipw_s_learner",
+  "conversion_value": 25.0,
+  "offer_cost": 0.02,
+  "optimal_uplift_point": {
+    "budget_fraction": 0.15,
+    "n_total": 2795916,
+    "n_targeted": 419387,
+    "uplift": 0.006412247644999706,
+    "incremental_conversions": 2689.2133030934915,
+    "conversion_value": 25.0,
+    "offer_cost": 0.02,
+    "total_cost": 8387.74,
+    "gross_incremental_value": 67230.33257733729,
+    "net_profit": 58842.592577337295,
+    "roi_pct": 701.5309556249633,
+    "model_name": "tuned_ipw_s_learner"
+  },
+  "optimal_baseline_point": {
+    "budget_fraction": 0.2,
+    "n_total": 2795916,
+    "n_targeted": 559183,
+    "uplift": 0.0050816327098608515,
+    "incremental_conversions": 2841.5626235981204,
+    "conversion_value": 25.0,
+    "offer_cost": 0.02,
+    "total_cost": 11183.66,
+    "gross_incremental_value": 71039.06558995301,
+    "net_profit": 59855.40558995301,
+    "roi_pct": 535.2040887326064,
+    "model_name": "baseline_propensity"
+  },
+  "conformal_90_cohort": {
+    "budget_fraction": 0.014590924763118778,
+    "n_total": 2795916,
+    "n_targeted": 40795,
+    "uplift": 0.029086405422163453,
+    "incremental_conversions": 1186.579909197158,
+    "conversion_value": 25.0,
+    "offer_cost": 0.02,
+    "total_cost": 815.9,
+    "gross_incremental_value": 29664.49772992895,
+    "net_profit": 28848.597729928948,
+    "roi_pct": 3535.8006777704313
+  },
+  "conformal_95_cohort": {
+    "budget_fraction": 0.005371763672442234,
+    "n_total": 2795916,
+    "n_targeted": 15019,
+    "uplift": 0.05066537042831043,
+    "incremental_conversions": 760.9431984627944,
+    "conversion_value": 25.0,
+    "offer_cost": 0.02,
+    "total_cost": 300.38,
+    "gross_incremental_value": 19023.57996156986,
+    "net_profit": 18723.19996156986,
+    "roi_pct": 6233.171303538804
+  },
+  "shap_sample_size": 10000,
+  "shap_drivers": [
+    {
+      "feature": "f2",
+      "mean_abs_shap": 0.041789682253033075,
+      "mean_signed_shap": -0.007188532202125578
+    },
+    {
+      "feature": "f0",
+      "mean_abs_shap": 0.035013077647023674,
+      "mean_signed_shap": 0.00542309042034678
+    },
+    {
+      "feature": "f6",
+      "mean_abs_shap": 0.01999199385610384,
+      "mean_signed_shap": 0.004433606786623402
+    },
+    {
+      "feature": "f8",
+      "mean_abs_shap": 0.018687561301684034,
+      "mean_signed_shap": 0.007412642771965474
+    },
+    {
+      "feature": "f3",
+      "mean_abs_shap": 0.013913639812655806,
+      "mean_signed_shap": 0.001421311724817533
+    },
+    {
+      "feature": "f7",
+      "mean_abs_shap": 0.0061661503310253525,
+      "mean_signed_shap": 0.00007350974745429391
+    },
+    {
+      "feature": "f9",
+      "mean_abs_shap": 0.005095396711388156,
+      "mean_signed_shap": 5.919764143687789e-6
+    },
+    {
+      "feature": "f10",
+      "mean_abs_shap": 0.004144861772209457,
+      "mean_signed_shap": 0.0005976603363470208
+    },
+    {
+      "feature": "f4",
+      "mean_abs_shap": 0.0020363874719896416,
+      "mean_signed_shap": -0.00006729039049125159
+    },
+    {
+      "feature": "f5",
+      "mean_abs_shap": 0.0007082215421617779,
+      "mean_signed_shap": -0.00019207978251662973
+    },
+    {
+      "feature": "f1",
+      "mean_abs_shap": 0.0005407012348847841,
+      "mean_signed_shap": 0.00010583003846649953
+    },
+    {
+      "feature": "f11",
+      "mean_abs_shap": 0.00015752572316065185,
+      "mean_signed_shap": -0.000035530006810978356
+    }
+  ],
+  "budget_curves_path": "reports\\budget_curves.parquet",
+  "scored_sample_path": "reports\\test_scored_sample_50k.parquet",
+  "combined_parquet_bytes": 1200407
+}

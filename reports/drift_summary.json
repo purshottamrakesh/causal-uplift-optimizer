@@ -1,0 +1,395 @@
+{
+  "reference_source": "data\\processed\\splits\\val.parquet",
+  "clean_holdout": {
+    "scenario_name": "clean_val_vs_test_holdout",
+    "reference_rows": 25000,
+    "current_rows": 25000,
+    "psi_drift_share": 0.0,
+    "wasserstein_drift_share": 0.0,
+    "alert_share_threshold": 0.25,
+    "recalibration_recommended": false,
+    "psi_metrics": [
+      {
+        "column": "f11",
+        "method": "psi",
+        "score": 0.011033533273010931,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f1",
+        "method": "psi",
+        "score": 0.00490464154111423,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "cate",
+        "method": "psi",
+        "score": 0.003154105387946974,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f4",
+        "method": "psi",
+        "score": 0.0026867009405510487,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f9",
+        "method": "psi",
+        "score": 0.002453581499782427,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f6",
+        "method": "psi",
+        "score": 0.001988539851163952,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f0",
+        "method": "psi",
+        "score": 0.0018822912135896272,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f5",
+        "method": "psi",
+        "score": 0.0017506387109025136,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f7",
+        "method": "psi",
+        "score": 0.001608860958010356,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f8",
+        "method": "psi",
+        "score": 0.0013110560379826113,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f10",
+        "method": "psi",
+        "score": 0.0011366766970604468,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f2",
+        "method": "psi",
+        "score": 0.0011215171398165336,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f3",
+        "method": "psi",
+        "score": 0.0010127525434295078,
+        "threshold": 0.1,
+        "drifted": false
+      }
+    ],
+    "wasserstein_metrics": [
+      {
+        "column": "cate",
+        "method": "wasserstein",
+        "score": 0.023349581171096388,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f9",
+        "method": "wasserstein",
+        "score": 0.0194559943470295,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f5",
+        "method": "wasserstein",
+        "score": 0.015970641857204784,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f3",
+        "method": "wasserstein",
+        "score": 0.014881582085124337,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f1",
+        "method": "wasserstein",
+        "score": 0.01417683790936109,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f11",
+        "method": "wasserstein",
+        "score": 0.010349407824550703,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f7",
+        "method": "wasserstein",
+        "score": 0.010061402293911469,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f8",
+        "method": "wasserstein",
+        "score": 0.009493145444348306,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f2",
+        "method": "wasserstein",
+        "score": 0.009180843138960467,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f6",
+        "method": "wasserstein",
+        "score": 0.00900944420365358,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f4",
+        "method": "wasserstein",
+        "score": 0.008687073118372564,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f10",
+        "method": "wasserstein",
+        "score": 0.00841554015530445,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f0",
+        "method": "wasserstein",
+        "score": 0.005529336911856024,
+        "threshold": 0.1,
+        "drifted": false
+      }
+    ],
+    "html_report_path": "reports\\evidently_drift_report_clean.html"
+  },
+  "simulated_covariate_shift": {
+    "scenario_name": "simulated_covariate_shift",
+    "reference_rows": 25000,
+    "current_rows": 25000,
+    "psi_drift_share": 0.38461538461538464,
+    "wasserstein_drift_share": 0.38461538461538464,
+    "alert_share_threshold": 0.25,
+    "recalibration_recommended": true,
+    "psi_metrics": [
+      {
+        "column": "f1",
+        "method": "psi",
+        "score": 47.73504790927317,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "f4",
+        "method": "psi",
+        "score": 26.36227540095104,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "f3",
+        "method": "psi",
+        "score": 11.293599519611536,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "f2",
+        "method": "psi",
+        "score": 8.706435968796523,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "f0",
+        "method": "psi",
+        "score": 8.447595394485923,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "cate",
+        "method": "psi",
+        "score": 0.014362344204574044,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f11",
+        "method": "psi",
+        "score": 0.011033533273010931,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f9",
+        "method": "psi",
+        "score": 0.002453581499782427,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f6",
+        "method": "psi",
+        "score": 0.001988539851163952,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f5",
+        "method": "psi",
+        "score": 0.0017506387109025136,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f7",
+        "method": "psi",
+        "score": 0.001608860958010356,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f8",
+        "method": "psi",
+        "score": 0.0013110560379826113,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f10",
+        "method": "psi",
+        "score": 0.0011366766970604468,
+        "threshold": 0.1,
+        "drifted": false
+      }
+    ],
+    "wasserstein_metrics": [
+      {
+        "column": "f1",
+        "method": "wasserstein",
+        "score": 1.513482785650455,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "f4",
+        "method": "wasserstein",
+        "score": 1.5075714092406436,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "f0",
+        "method": "wasserstein",
+        "score": 1.501497009478444,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "f2",
+        "method": "wasserstein",
+        "score": 1.4911290313260956,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "f3",
+        "method": "wasserstein",
+        "score": 1.4851485798056652,
+        "threshold": 0.1,
+        "drifted": true
+      },
+      {
+        "column": "cate",
+        "method": "wasserstein",
+        "score": 0.08703628348435623,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f9",
+        "method": "wasserstein",
+        "score": 0.0194559943470295,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f5",
+        "method": "wasserstein",
+        "score": 0.015970641857204784,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f11",
+        "method": "wasserstein",
+        "score": 0.010349407824550703,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f7",
+        "method": "wasserstein",
+        "score": 0.010061402293911469,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f8",
+        "method": "wasserstein",
+        "score": 0.009493145444348306,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f6",
+        "method": "wasserstein",
+        "score": 0.00900944420365358,
+        "threshold": 0.1,
+        "drifted": false
+      },
+      {
+        "column": "f10",
+        "method": "wasserstein",
+        "score": 0.00841554015530445,
+        "threshold": 0.1,
+        "drifted": false
+      }
+    ],
+    "html_report_path": "reports\\evidently_drift_report.html"
+  }
+}
