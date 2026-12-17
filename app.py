@@ -183,11 +183,11 @@ def _apply_plotly_theme(fig: go.Figure, tokens: dict, title: str) -> go.Figure:
             "color": p_tok["font_color"],
             "size": 12,
         },
-        margin={"l": 50, "r": 20, "t": 74, "b": 44},
+        margin={"l": 52, "r": 28, "t": 48, "b": 84},
         legend={
             "orientation": "h",
-            "yanchor": "bottom",
-            "y": 1.01,
+            "yanchor": "top",
+            "y": -0.22,
             "xanchor": "left",
             "x": 0.0,
             "font": {"size": 11, "color": p_tok["muted_font_color"]},
@@ -468,7 +468,10 @@ def main() -> None:
             tokens,
             f"Causal TreeSHAP Uplift Drivers ({analytics['shap_sample_size']:,} Sample)",
         )
-        fig_shap.update_xaxes(title_text="Mean |Causal SHAP|")
+        fig_shap.update_xaxes(
+            title_text="Mean |Causal SHAP|",
+            range=[0.0, max(abs_vals) * 1.18 if abs_vals else 0.1],
+        )
         fig_shap.update_yaxes(title_text="Feature")
         st.plotly_chart(fig_shap, width="stretch")
 
