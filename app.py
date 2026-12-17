@@ -19,10 +19,10 @@ if str(SRC_DIR) not in sys.path:
 from causal_uplift.models.inference import FEATURE_COLUMNS  # noqa: E402
 from causal_uplift.ui.data import (  # noqa: E402
     DashboardArtifacts,
+    evaluate_holdout_kpi,
     load_dashboard_artifacts,
     load_design_tokens,
     score_single_customer,
-    simulate_budget_economics,
 )
 
 st.set_page_config(
@@ -133,11 +133,12 @@ def _inject_linear_css(tokens: dict) -> None:
             margin-bottom: 6px;
         }}
         .kpi-value {{
-            font-size: 26px;
+            font-size: clamp(18px, 1.55vw, 23px);
             font-weight: 600;
             font-variant-numeric: tabular-nums;
+            white-space: nowrap;
             color: {colors["text_primary"]};
-            line-height: 1.2;
+            line-height: 1.25;
         }}
         .kpi-delta {{
             font-size: 12px;
@@ -168,7 +169,13 @@ def _inject_linear_css(tokens: dict) -> None:
 def _apply_plotly_theme(fig: go.Figure, tokens: dict, title: str) -> go.Figure:
     p_tok = tokens["plotly"]
     fig.update_layout(
-        title={"text": title, "font": {"size": 14, "color": p_tok["font_color"]}},
+        title={
+            "text": title,
+            "y": 0.96,
+            "x": 0.0,
+            "xanchor": "left",
+            "font": {"size": 14, "color": p_tok["font_color"]},
+        },
         paper_bgcolor=p_tok["paper_bgcolor"],
         plot_bgcolor=p_tok["plot_bgcolor"],
         font={
@@ -176,13 +183,13 @@ def _apply_plotly_theme(fig: go.Figure, tokens: dict, title: str) -> go.Figure:
             "color": p_tok["font_color"],
             "size": 12,
         },
-        margin={"l": 48, "r": 24, "t": 44, "b": 42},
+        margin={"l": 50, "r": 20, "t": 74, "b": 44},
         legend={
             "orientation": "h",
             "yanchor": "bottom",
-            "y": 1.02,
-            "xanchor": "right",
-            "x": 1.0,
+            "y": 1.01,
+            "xanchor": "left",
+            "x": 0.0,
             "font": {"size": 11, "color": p_tok["muted_font_color"]},
         },
         xaxis={"gridcolor": p_tok["gridcolor"], "zerolinecolor": p_tok["zerolinecolor"]},
@@ -218,7 +225,14 @@ def main() -> None:
 
     analytics = artifacts.analytics
     drift = artifacts.drift
-    default_api = os.getenv("CAUSAL_UPLIFT_API_URL", "")
+    default_api = os.getenv("CAUSAL_UPLIFT_API_URL", "").strip()
+    if not default_api:
+        try:
+            default_api = str(st.secrets.get("CAUSAL_UPLIFT_API_URL", "")).strip()
+        except Exception:
+            default_api = ""
+    if not default_api:
+        default_api = "https://causal-uplift-api.onrender.com"
 
     with st.sidebar:
         st.markdown("### Campaign Controls")
@@ -267,13 +281,12 @@ def main() -> None:
             help="Leave blank to score via local 0.67 MB joblib bundle.",
         ).strip()
 
-    sim_kpi = simulate_budget_economics(
-        artifacts.scored_sample,
+    sim_kpi = evaluate_holdout_kpi(
+        artifacts,
         budget_fraction=budget_pct / 100.0,
         conversion_value=float(conversion_value),
         offer_cost=float(offer_cost),
         confidence_filter=confidence_filter,  # type: ignore[arg-type]
-        population_scale=int(analytics["test_rows"]),
     )
 
     st.markdown(
@@ -312,7 +325,7 @@ def main() -> None:
     with c3:
         _render_kpi_card(
             "Projected Net Profit",
-            f"${sim_kpi.net_profit:,.2f}",
+            f"${sim_kpi.net_profit:,.0f}",
             f"Campaign spend ${sim_kpi.total_cost:,.2f}",
             accent_class="lime",
         )
@@ -378,7 +391,7 @@ def main() -> None:
                     marker={"color": colors["accent_lime"], "size": 11, "symbol": "diamond"},
                 )
             )
-            _apply_plotly_theme(fig_roi, tokens, "Holdout Net Profit ($) Across Targeting Budgets")
+            _apply_plotly_theme(fig_roi, tokens, "Holdout Net Profit ($) by Budget")
             fig_roi.update_xaxes(title_text="Targeted Population (%)")
             fig_roi.update_yaxes(title_text="Net Profit ($)")
             st.plotly_chart(fig_roi, width="stretch")
@@ -415,7 +428,7 @@ def main() -> None:
                 y=0.0, line_dash="dash", line_color=colors["accent_lime"], line_width=1
             )
             _apply_plotly_theme(
-                fig_conf, tokens, "Sorted CATE & 90% Split-Conformal Intervals (50k Sample)"
+                fig_conf, tokens, "Sorted CATE & 90% Conformal Band"
             )
             fig_conf.update_xaxes(title_text="Population Rank Percentile (%)")
             fig_conf.update_yaxes(title_text="Predicted CATE")

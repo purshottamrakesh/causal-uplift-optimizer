@@ -137,6 +137,80 @@ def simulate_budget_economics(
     )
 
 
+def evaluate_holdout_kpi(
+    artifacts: DashboardArtifacts,
+    *,
+    budget_fraction: float,
+    conversion_value: float = 25.0,
+    offer_cost: float = 0.02,
+    confidence_filter: Literal["none", "lower_90", "lower_95"] = "none",
+) -> SimulatedCohortKPI:
+    """Compute full 2.80M holdout KPIs from curve/conformal reports or 50k sample fallback."""
+    analytics = artifacts.analytics
+    n_total = int(analytics["test_rows"])
+
+    if confidence_filter in ("lower_90", "lower_95"):
+        key = "conformal_90_cohort" if confidence_filter == "lower_90" else "conformal_95_cohort"
+        cohort = analytics.get(key)
+        if cohort and (budget_fraction * n_total) >= cohort["n_targeted"]:
+            n_targeted = int(cohort["n_targeted"])
+            uplift = float(cohort["uplift"])
+            inc_conv = uplift * n_targeted
+            total_cost = float(n_targeted * offer_cost)
+            gross_val = inc_conv * conversion_value
+            net_profit = gross_val - total_cost
+            roi_pct = (net_profit / total_cost) * 100.0 if total_cost > 0 else 0.0
+            sample_n = int(round(artifacts.scored_sample.height * (n_targeted / n_total)))
+            return SimulatedCohortKPI(
+                n_sample_selected=sample_n,
+                n_targeted_scaled=n_targeted,
+                budget_fraction_selected=float(n_targeted / n_total),
+                uplift=uplift,
+                incremental_conversions=inc_conv,
+                total_cost=total_cost,
+                gross_value=gross_val,
+                net_profit=net_profit,
+                roi_pct=roi_pct,
+            )
+
+    if confidence_filter == "none":
+        best_name = str(analytics["best_model_name"])
+        curve = artifacts.budget_curves.filter(pl.col("model_name") == best_name).sort(
+            "budget_fraction"
+        )
+        if curve.height > 0:
+            fracs = curve["budget_fraction"].to_numpy()
+            uplifts = curve["uplift"].to_numpy()
+            uplift = float(np.interp(float(budget_fraction), fracs, uplifts))
+            n_targeted = max(1, int(round(n_total * float(budget_fraction))))
+            inc_conv = uplift * n_targeted
+            total_cost = float(n_targeted * offer_cost)
+            gross_val = inc_conv * conversion_value
+            net_profit = gross_val - total_cost
+            roi_pct = (net_profit / total_cost) * 100.0 if total_cost > 0 else 0.0
+            sample_n = int(round(artifacts.scored_sample.height * float(budget_fraction)))
+            return SimulatedCohortKPI(
+                n_sample_selected=sample_n,
+                n_targeted_scaled=n_targeted,
+                budget_fraction_selected=float(budget_fraction),
+                uplift=uplift,
+                incremental_conversions=inc_conv,
+                total_cost=total_cost,
+                gross_value=gross_val,
+                net_profit=net_profit,
+                roi_pct=roi_pct,
+            )
+
+    return simulate_budget_economics(
+        artifacts.scored_sample,
+        budget_fraction=budget_fraction,
+        conversion_value=conversion_value,
+        offer_cost=offer_cost,
+        confidence_filter=confidence_filter,
+        population_scale=n_total,
+    )
+
+
 def score_single_customer(
     features: dict[str, float],
     *,
@@ -145,7 +219,7 @@ def score_single_customer(
     offer_cost: float = 0.02,
     models_dir: Path = Path("models"),
     api_url: str | None = None,
-    timeout_sec: float = 2.0,
+    timeout_sec: float = 15.0,
 ) -> dict[str, Any]:
     """Score one feature vector via FastAPI `/score` if live, else fall back to local bundle."""
     row_payload = {col: float(features[col]) for col in FEATURE_COLUMNS}

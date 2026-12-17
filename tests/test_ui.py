@@ -16,6 +16,7 @@ from causal_uplift.models.inference import FEATURE_COLUMNS, IPWSLearner
 from causal_uplift.ui.data import (
     DashboardArtifacts,
     SimulatedCohortKPI,
+    evaluate_holdout_kpi,
     load_dashboard_artifacts,
     load_design_tokens,
     score_single_customer,
@@ -207,4 +208,19 @@ def test_streamlit_app_renders_all_tabs_without_exceptions() -> None:
     assert not at.error
     assert len(at.tabs) == 4
     assert len(at.get("plotly_chart")) == 4
+
+
+def test_evaluate_holdout_kpi_matches_exact_curve_metrics(tmp_path: Path) -> None:
+    reports_dir, _ = _seed_ui_fixtures(tmp_path)
+    artifacts = load_dashboard_artifacts(reports_dir)
+    kpi = evaluate_holdout_kpi(
+        artifacts,
+        budget_fraction=0.15,
+        conversion_value=25.0,
+        offer_cost=0.02,
+        confidence_filter="none",
+    )
+    assert kpi.n_targeted_scaled == 419387
+    assert kpi.uplift == pytest.approx(0.0064)
+    assert kpi.net_profit == pytest.approx(58714.2, rel=0.01)
 
